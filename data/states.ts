@@ -1037,6 +1037,8 @@ const ALL: StateData[] = [
     gallery: [
       { src:"/images/telangana/golkonda.jpeg", alt: "Golconda" },
       { src: "/images/telangana/thousand-pillars.jpeg", alt: "Warangal" },
+      { src: "/images/telangana/swa.png", alt: "Swarnagiri" },
+      { src: "/images/telangana/yadadri.jpg", alt: "Yadagiri Gutta" },
     ],
     related: ["andhra-pradesh", "karnataka", "maharashtra"],
   },
