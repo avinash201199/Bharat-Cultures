@@ -7,6 +7,7 @@ import "./globals.css"
 import { Navbar } from "@/components/site/navbar"
 import { Footer } from "@/components/site/footer"
 import { Suspense } from "react"
+import { ThemeProvider } from "@/components/theme-provider"
 
 export const metadata: Metadata = {
   title: "Bharat Cultures",
@@ -20,16 +21,18 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body className={`font-sans ${GeistSans.variable} ${GeistMono.variable}`}>
-        <Suspense fallback={<div>Loading...</div>}>
-          <header>
-            <Navbar />
-          </header>
-          <main className="min-h-[60vh]">{children}</main>
-          <Footer />
-        </Suspense>
-        <Analytics />
+        <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
+          <Suspense fallback={<div>Loading...</div>}>
+            <header>
+              <Navbar />
+            </header>
+            <main className="min-h-[60vh]">{children}</main>
+            <Footer />
+          </Suspense>
+          <Analytics />
+        </ThemeProvider>
       </body>
     </html>
   )
